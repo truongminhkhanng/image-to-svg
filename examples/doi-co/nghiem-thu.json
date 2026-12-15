@@ -1,0 +1,26 @@
+{
+  "width": 1200,
+  "height": 675,
+  "verified": true,
+  "before": {
+    "totalPixels": 810000,
+    "matchingPixels": 21,
+    "mismatchedPixels": 809979,
+    "maxChannelError": 214,
+    "meanAbsoluteRgbaError": 22.524527777777777
+  },
+  "after": {
+    "totalPixels": 810000,
+    "matchingPixels": 810000,
+    "mismatchedPixels": 0,
+    "maxChannelError": 0,
+    "meanAbsoluteRgbaError": 0
+  },
+  "correctionLayerId": "hieu-chinh-pixel",
+  "files": {
+    "svg": "ban-chuan.svg",
+    "png": "ban-chuan.png",
+    "heatmap": "sai-khac.png",
+    "report": "nghiem-thu.json"
+  }
+}
