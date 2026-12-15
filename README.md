@@ -1,28 +1,16 @@
 # Image to SVG
 
-**English** · [Tiếng Việt](README.vi.md)
+**English** · [Tiếng Việt](README.vi.md) · [MIT License](LICENSE)
 
 Image to SVG is a Node.js tool that lets AI draw SVGs, edit objects by ID, preview drawings as PNGs, and compare them pixel by pixel with a reference image. It runs locally over MCP `stdio` without opening a network port. You can also verify drawings from the command line.
 
 ## Grassy hills example
 
-![The grassy hills SVG open in a browser](examples/doi-co/svg-trong-trinh-duyet.png)
+![Verified 1200 × 675 rendering of the grassy hills SVG](examples/doi-co/ban-chuan.png)
 
-The screenshot shows the SVG open in a browser. Its landscape area differs from the reference PNG by 20 of 810,000 pixels. The tool's own SVG render matches all 810,000 pixels, as recorded below.
+[Download the verified SVG](https://raw.githubusercontent.com/truongminhkhanng/image-to-svg/main/examples/doi-co/ban-chuan.svg) · [PNG render](examples/doi-co/ban-chuan.png) · [Difference heatmap](examples/doi-co/sai-khac.png)
 
-[Verified SVG](examples/doi-co/ban-chuan.svg) · [Reference PNG and matching render](examples/doi-co/ban-chuan.png) · [Difference heatmap](examples/doi-co/sai-khac.png)
-
-### SVG file properties
-
-![Properties window for ban-chuan.svg showing the SVG file type and size](examples/doi-co/svg-properties.jpg)
-
-| Property | Value |
-| --- | --- |
-| File type | SVG (`.svg`) |
-| File size | 14,400,497 bytes |
-| Canvas | 1200 × 675 px |
-| `viewBox` | `0 0 1200 675` |
-| SVG `<path>` elements | 157,269 |
+The 14.4 MB SVG has a 1200 × 675 canvas. It opens in a browser. To edit a drawing with MCP, use the original draft within the import limit described below.
 
 ### Pixel verification results
 
@@ -42,12 +30,16 @@ Channel errors are measured on a 0–255 scale. The heatmap shows differences **
 
 ## Install and try it
 
-Install **Node.js 20 or later**. Extract the ZIP or clone the repository with `git clone`, then open a terminal in the folder containing `package.json`. These commands use Windows PowerShell. On macOS or Linux, replace `npm.cmd` with `npm`.
+Install **Node.js 20 or later**, then clone the repository and run the demo.
 
-```powershell
-npm.cmd ci
-npm.cmd run demo
+```sh
+git clone https://github.com/truongminhkhanng/image-to-svg.git
+cd image-to-svg
+npm ci
+npm run demo
 ```
+
+On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
 
 `npm ci` installs the locked dependency versions. `npm run demo` uses MCP to draw, preview, edit, save, reopen, and verify an SVG. Each demo run generates its own inputs and results in a new folder under `drawings/`. The resulting `nghiem-thu.json` should show `verified: true` and `after.mismatchedPixels: 0`.
 
@@ -146,16 +138,10 @@ graphify query "How does pixel verification work?"
 graphify update .
 ```
 
-## Publish the source on GitHub
+## Contribute
 
-Create an empty **Public** repository on GitHub. Extract the ZIP, open a terminal in the folder containing `README.md`, and replace the example URL with the URL of your repository. [GitHub import instructions](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). For vulnerability reporting, see the [security policy](SECURITY.md).
 
-```sh
-git init -b main
-git add .
-git commit -m "Add Image to SVG"
-git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
-git push -u origin main
-```
+## License
 
-Keep both README files and the `examples/` folder at the repository root so GitHub can display the previews and resolve the SVG links.
+The project source and documentation use the [MIT License](LICENSE). The bundled [Graphify skill](.codex/skills/graphify/NOTICE) retains its own license terms. The hillside example artwork in `examples/doi-co/` falls outside the project's MIT license.

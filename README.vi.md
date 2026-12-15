@@ -6,23 +6,11 @@ Image to SVG là công cụ Node.js giúp AI vẽ SVG, chỉnh đối tượng t
 
 ## Mẫu phong cảnh đồi cỏ
 
-![Tệp SVG phong cảnh đồi cỏ đang mở trong trình duyệt](examples/doi-co/svg-trong-trinh-duyet.png)
+![Bản kết xuất 1200 × 675 đã nghiệm thu của SVG phong cảnh đồi cỏ](examples/doi-co/ban-chuan.png)
 
-Ảnh chụp cho thấy tệp SVG đang mở trong trình duyệt. Vùng phong cảnh trong ảnh chụp lệch 20 trên 810.000 pixel khi so với PNG mẫu. Bản kết xuất SVG của công cụ khớp đủ 810.000 pixel theo báo cáo bên dưới.
+[Tải SVG đã nghiệm thu](https://raw.githubusercontent.com/truongminhkhanng/image-to-svg/main/examples/doi-co/ban-chuan.svg) · [PNG kết xuất](examples/doi-co/ban-chuan.png) · [Bản đồ sai khác](examples/doi-co/sai-khac.png)
 
-[SVG đã nghiệm thu](examples/doi-co/ban-chuan.svg) · [PNG mẫu trùng với bản kết xuất](examples/doi-co/ban-chuan.png) · [Bản đồ sai khác](examples/doi-co/sai-khac.png)
-
-### Thông số tệp SVG
-
-![Cửa sổ Properties của ban-chuan.svg hiển thị loại tệp và dung lượng](examples/doi-co/svg-properties.jpg)
-
-| Thông số | Giá trị |
-| --- | --- |
-| Loại tệp | SVG (`.svg`) |
-| Dung lượng | 14.400.497 byte |
-| Kích thước khung vẽ | 1200 × 675 px |
-| `viewBox` | `0 0 1200 675` |
-| Số phần tử `<path>` | 157.269 |
+Tệp SVG nặng 14,4 MB, có khung vẽ 1200 × 675 và mở được trong trình duyệt. Để chỉnh sửa bằng MCP, hãy dùng bản vẽ gốc đáp ứng giới hạn nhập tệp được nêu bên dưới.
 
 ### Kết quả kiểm tra pixel
 
@@ -42,12 +30,16 @@ Sai số được đo trên thang 0–255. Bản đồ sai khác ghi nhận kế
 
 ## Cài đặt và chạy thử
 
-Cài **Node.js 20 trở lên**. Giải nén ZIP hoặc tải mã nguồn bằng `git clone`, rồi mở dòng lệnh tại thư mục có `package.json`. Các lệnh bên dưới dùng PowerShell trên Windows. Trên macOS hoặc Linux, thay `npm.cmd` bằng `npm`.
+Cài **Node.js 20 trở lên**, sau đó tải mã nguồn và chạy demo.
 
-```powershell
-npm.cmd ci
-npm.cmd run demo
+```sh
+git clone https://github.com/truongminhkhanng/image-to-svg.git
+cd image-to-svg
+npm ci
+npm run demo
 ```
+
+Trên Windows, dùng `npm.cmd` nếu PowerShell chặn `npm.ps1`.
 
 `npm ci` cài thư viện theo phiên bản đã khóa. `npm run demo` dùng MCP để vẽ, xem trước, chỉnh sửa, lưu, mở lại và nghiệm thu SVG. Mỗi lần chạy tạo dữ liệu mẫu và kết quả trong một thư mục mới dưới `drawings/`. Tệp `nghiem-thu.json` ghi `verified: true` và `after.mismatchedPixels: 0` khi nghiệm thu thành công.
 
@@ -146,16 +138,10 @@ graphify query "How does pixel verification work?"
 graphify update .
 ```
 
-## Đưa mã nguồn lên GitHub
+## Đóng góp
 
-Tạo một kho mã trống trên GitHub và chọn chế độ **Public**. Giải nén ZIP, mở dòng lệnh tại thư mục có `README.md`, rồi thay URL minh họa bằng URL của kho mã bạn vừa tạo. [Hướng dẫn của GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+Xem [hướng dẫn đóng góp](CONTRIBUTING.md) và [quy tắc ứng xử](CODE_OF_CONDUCT.md). Nếu phát hiện lỗ hổng, hãy xem [chính sách bảo mật](SECURITY.md).
 
-```sh
-git init -b main
-git add .
-git commit -m "Add Image to SVG"
-git remote add origin https://github.com/TEN-CUA-BAN/TEN-REPO.git
-git push -u origin main
-```
+## Giấy phép
 
-Giữ hai tệp README và thư mục `examples/` ở thư mục gốc để GitHub hiển thị ảnh và mở đúng các liên kết SVG.
+Mã nguồn và tài liệu của dự án dùng [giấy phép MIT](LICENSE). [Skill Graphify](.codex/skills/graphify/NOTICE) đi kèm có điều khoản giấy phép riêng. Bộ ảnh và bản vẽ đồi cỏ trong `examples/doi-co/` nằm ngoài phạm vi giấy phép MIT của dự án.
